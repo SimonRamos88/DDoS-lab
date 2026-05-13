@@ -1,0 +1,29 @@
+version: "3.8"
+
+networks:
+  ddos-lab:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.25.0.0/24
+
+services:
+  victim:
+    build: ./victim
+    container_name: victim
+    networks:
+      ddos-lab:
+        ipv4_address: 172.25.0.10
+    ports:
+      - "8080:80"
+
+  attacker:
+    build: ./attacker
+    container_name: attacker
+    networks:
+      ddos-lab:
+        ipv4_address: 172.25.0.20
+    cap_add:
+      - NET_ADMIN
+    stdin_open: true
+    tty: true
